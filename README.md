@@ -2,44 +2,12 @@
 
 Plugin do Claude Code com um harness de desenvolvimento guiado por PRD. O fluxo tem três etapas e a validação é feita por uma suite BDD rastreável a USs e CAs.
 
-```
-/projetar <ideia>  ->  /implementar (1 plano por vez, PR por plano)  ->  /validar
-```
-
 ```mermaid
-flowchart TD
-    H([👤 Humano]) -->|ideia| P
-
-    subgraph P["/projetar"]
-        direction TB
-        R[researcher<br/>entrevista em árvore de decisões] -->|_changeset.md| PL[planner<br/>propõe planos]
-        PL -->|aprovação humana| D[(PRD · ARCHITECTURE<br/>AGENTS.md · plans/NNNN)]
-    end
-
-    P --> I
-
-    subgraph I["/implementar — 1 plano por execução"]
-        direction TB
-        O[orchestrator] --> T[test-implementer<br/>BDD primeiro · red]
-        T --> C[code-implementer<br/>green]
-        C --> F{feature-validator}
-        F -->|REPROVADO<br/>ciclo &lt; 3| T
-        F -->|REPROVADO<br/>após 3 ciclos| E([escala ao humano])
-        F -->|APROVADO| PR[plano → done/<br/>abre PR]
-    end
-
-    PR -->|merge| Q{Planos<br/>pendentes?}
-    Q -->|sim| I
-    Q -->|não| V
-
-    subgraph V["/validar — aplicação inteira"]
-        direction TB
-        V1[prd-validator] & V2[regression] & V3[arch-validator] & V4[security-validator] & V5[leaks-validator] --> REL[docs/validation/AAAA-MM-DD.md]
-    end
-
-    REL -->|achados bloqueantes| FIX[planner<br/>planos de correção]
-    FIX --> I
-    REL -->|APROVADO| OK([✅ pronto])
+flowchart LR
+    P["<b>/projetar</b><br/><br/>Brainstorm com o usuário<br/>Cria ou atualiza o PRD<br/>Cria um ou mais planos"]
+    I["<b>/implementar</b><br/><br/>Implementa um plano<br/>Implementa o behavior test"]
+    V["<b>/validar</b><br/><br/>Valida se as US e CA do PRD<br/>estão cobertas"]
+    P --> I --> V
 ```
 
 ## Instalação
