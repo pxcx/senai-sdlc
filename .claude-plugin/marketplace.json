@@ -1,5 +1,5 @@
 {
-  "name": "senai-sdlc-local",
+  "name": "senai-sdlc",
   "owner": {
     "name": "senai-sdlc maintainers"
   },
@@ -11,6 +11,6 @@
     }
   ],
   "metadata": {
-    "description": "Marketplace local do harness senai-sdlc"
+    "description": "Marketplace do harness senai-sdlc"
   }
 }

@@ -8,13 +8,26 @@ Plugin do Claude Code com um harness de desenvolvimento guiado por PRD. O fluxo 
 
 ## Instalação
 
+Via marketplace do GitHub (recomendado):
+
 ```bash
-# desenvolvimento local
+/plugin marketplace add pxcx/senai-sdlc
+/plugin install senai-sdlc@senai-sdlc
+```
+
+Para atualizar depois: `/plugin marketplace update senai-sdlc`.
+
+Desenvolvimento local, a partir de um clone:
+
+```bash
+git clone git@github.com:pxcx/senai-sdlc.git ~/Work/harness
+
+# carrega o plugin direto do diretório
 claude --plugin-dir ~/Work/harness
 
-# ou via marketplace local
+# ou registra o clone como marketplace
 /plugin marketplace add ~/Work/harness
-/plugin install senai-sdlc@senai-sdlc-local
+/plugin install senai-sdlc@senai-sdlc
 ```
 
 ## O que é gerado no projeto-alvo
