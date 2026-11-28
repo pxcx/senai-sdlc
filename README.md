@@ -2,13 +2,7 @@
 
 Plugin do Claude Code com um harness de desenvolvimento guiado por PRD. O fluxo tem três etapas e a validação é feita por uma suite BDD rastreável a USs e CAs.
 
-```mermaid
-flowchart LR
-    P["<b>/projetar</b><br/><br/>Brainstorm com o usuário<br/>Cria ou atualiza o PRD<br/>Cria um ou mais planos"]
-    I["<b>/implementar</b><br/><br/>Implementa um plano<br/>Implementa o behavior test"]
-    V["<b>/validar</b><br/><br/>Valida se as US e CA do PRD<br/>estão cobertas"]
-    P --> I --> V
-```
+<p align="center"><img src="docs/fluxo.svg" alt="Fluxo: /projetar → /implementar → /validar" width="900"></p>
 
 ## Instalação
 

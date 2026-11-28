@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="900" height="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <style>
+    .box { fill: none; stroke: #8b949e; stroke-width: 1.5; }
+    .title { fill: #8b949e; font-size: 16px; font-weight: 600; letter-spacing: 1px; }
+    .desc { fill: #e36209; font-size: 14px; }
+    .arrow { stroke: #8b949e; stroke-width: 1.5; fill: none; }
+    .head { fill: #8b949e; }
+  </style>
+
+  <!-- caixas: mesma largura e altura -->
+  <rect class="box" x="40"  y="30" width="200" height="60" rx="10"/>
+  <rect class="box" x="350" y="30" width="200" height="60" rx="10"/>
+  <rect class="box" x="660" y="30" width="200" height="60" rx="10"/>
+
+  <text class="title" x="140" y="65" text-anchor="middle">/projetar</text>
+  <text class="title" x="450" y="65" text-anchor="middle">/implementar</text>
+  <text class="title" x="760" y="65" text-anchor="middle">/validar</text>
+
+  <!-- setas -->
+  <line class="arrow" x1="240" y1="60" x2="342" y2="60"/>
+  <path class="head" d="M350,60 L340,55 L340,65 Z"/>
+  <line class="arrow" x1="550" y1="60" x2="652" y2="60"/>
+  <path class="head" d="M660,60 L650,55 L650,65 Z"/>
+
+  <!-- detalhes -->
+  <text class="desc" text-anchor="middle">
+    <tspan x="140" y="130">Brainstorm com o usuário</tspan>
+    <tspan x="140" y="152">Cria ou atualiza o PRD</tspan>
+    <tspan x="140" y="174">Cria um ou mais planos</tspan>
+  </text>
+  <text class="desc" text-anchor="middle">
+    <tspan x="450" y="130">Implementa um plano</tspan>
+    <tspan x="450" y="152">Implementa o behavior test</tspan>
+  </text>
+  <text class="desc" text-anchor="middle">
+    <tspan x="760" y="130">Valida se as US e CA do PRD</tspan>
+    <tspan x="760" y="152">estão cobertas</tspan>
+  </text>
+</svg>
