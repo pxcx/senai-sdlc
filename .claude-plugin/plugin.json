@@ -1,0 +1,6 @@
+{
+  "name": "senai-sdlc",
+  "version": "0.1.0",
+  "description": "Harness de desenvolvimento guiado por PRD: /projetar -> /implementar -> /validar, com suite BDD rastreável a USs e CAs.",
+  "keywords": ["sdlc", "prd", "bdd", "gherkin", "harness"]
+}

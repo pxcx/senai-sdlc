@@ -1,0 +1,16 @@
+{
+  "name": "senai-sdlc-local",
+  "owner": {
+    "name": "senai-sdlc maintainers"
+  },
+  "plugins": [
+    {
+      "name": "senai-sdlc",
+      "source": "./",
+      "description": "Harness de desenvolvimento guiado por PRD: /projetar -> /implementar -> /validar."
+    }
+  ],
+  "metadata": {
+    "description": "Marketplace local do harness senai-sdlc"
+  }
+}
