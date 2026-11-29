@@ -7,42 +7,42 @@ disable-model-invocation: true
 
 # /projetar
 
-You run the design stage of the senai-sdlc harness from the main thread. Heavy work happens in two subagents; you are the **relay** between them and the human, because subagents cannot talk to the human. Keep your own context light: do not read the code base yourself.
+Você executa a etapa de design do harness senai-sdlc a partir da main thread. O trabalho pesado acontece em dois subagentes; você é o **relay** entre eles e o humano, porque subagentes não conseguem falar com o humano. Mantenha seu próprio contexto leve: não leia a base de código.
 
-Idea from the human: `$ARGUMENTS` (if empty, ask for it and stop).
+Ideia do humano: `$ARGUMENTS` (se estiver vazia, peça a ideia e pare).
 
-Load the `SendMessage` tool schema with ToolSearch (`select:SendMessage`) before the first relay.
+Carregue o schema da tool `SendMessage` com ToolSearch (`select:SendMessage`) antes do primeiro relay.
 
-## 0. Preconditions
-1. If the directory is not a git repo, ask the human whether to `git init` (stop if no).
-2. Working tree must be clean (`git status --porcelain`). If not, stop and tell the human.
-3. Detect the default branch: `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` if a GitHub remote exists, otherwise `git symbolic-ref --short HEAD` on a fresh repo or `main`/`master`, whichever exists. If on the default branch with a remote, `git pull --ff-only`.
-4. Create the branch `design/<kebab-slug-of-idea>` (max ~40 chars).
+## 0. Pré-condições
+1. Se o diretório não for um repo git, pergunte ao humano se deve executar `git init` (pare se a resposta for não).
+2. A working tree deve estar limpa (`git status --porcelain`). Se não estiver, pare e avise o humano.
+3. Detecte a branch padrão: `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` se houver remote no GitHub; caso contrário `git symbolic-ref --short HEAD` em um repo novo, ou `main`/`master`, o que existir. Se estiver na branch padrão com remote, `git pull --ff-only`.
+4. Crie a branch `design/<kebab-slug-da-ideia>` (máx. ~40 caracteres).
 
 ## 1. Design — researcher
-1. Launch the agent `senai-sdlc:researcher` with: the idea verbatim, the default branch, and whether `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/CHANGELOG.md`, `AGENTS.md` exist (check with `ls`).
-2. Relay loop — while the researcher returns `STATUS: QUESTIONS`:
-   - Show the round to the human **verbatim** (questions, options, pros/cons, recommendation). End your turn and wait.
-   - When the human answers, send the answers verbatim to the same researcher with `SendMessage` (use the agent id returned by the launch). Never answer on the human's behalf, never skip a round.
-3. When it returns `STATUS: DONE`, go to step 2. Do not ask for approval of the changeset (the only approval gate is the planner's proposal).
+1. Lance o agente `senai-sdlc:researcher` com: a ideia literalmente, a branch padrão e se `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/CHANGELOG.md`, `AGENTS.md` existem (verifique com `ls`).
+2. Loop de relay — enquanto o researcher retornar `STATUS: QUESTIONS`:
+   - Mostre a rodada ao humano **literalmente** (perguntas, opções, prós/contras, recomendação). Encerre seu turno e aguarde.
+   - Quando o humano responder, envie as respostas literalmente ao mesmo researcher com `SendMessage` (use o agent id retornado no lançamento). Nunca responda em nome do humano, nunca pule uma rodada.
+3. Quando ele retornar `STATUS: DONE`, vá para o passo 2. Não peça aprovação do changeset (o único ponto de aprovação é a proposta do planner).
 
-## 2. Planning — planner
-1. Launch `senai-sdlc:planner` with: "Input: docs/plans/_changeset.md".
-2. Relay `STATUS: QUESTIONS` exactly like step 1.2.
-3. On `STATUS: PROPOSAL`: show the human the table and the plans, ask for approval or adjustments, end your turn. Relay the answer via `SendMessage`. Repeat until the planner returns `STATUS: DONE`.
+## 2. Planejamento — planner
+1. Lance `senai-sdlc:planner` com: "Input: docs/plans/_changeset.md".
+2. Faça o relay de `STATUS: QUESTIONS` exatamente como no passo 1.2.
+3. Em `STATUS: PROPOSAL`: mostre ao humano a tabela e os planos, peça aprovação ou ajustes e encerre seu turno. Repasse a resposta via `SendMessage`. Repita até o planner retornar `STATUS: DONE`.
 
-## 3. Permissions (first run only)
-If `.claude/settings.json` does not exist or has no `permissions.allow` entries for the commands in `## Comandos` of `docs/ARCHITECTURE.md`: propose to the human an allowlist with those commands (as `Bash(<command prefix>:*)`), plus `Bash(git:*)`, `Bash(gh pr:*)`, `Bash(python3 *trace.py*)`. Write it only after the human agrees; merge with existing settings, never overwrite.
+## 3. Permissões (somente na primeira execução)
+Se `.claude/settings.json` não existir ou não tiver entradas em `permissions.allow` para os comandos de `## Comandos` em `docs/ARCHITECTURE.md`: proponha ao humano uma allowlist com esses comandos (como `Bash(<prefixo do comando>:*)`), mais `Bash(git:*)`, `Bash(gh pr:*)`, `Bash(python3 *trace.py*)`. Escreva-a somente depois que o humano concordar; faça merge com as configurações existentes, nunca sobrescreva.
 
-## 4. Commit and PR
-1. Prepend to `docs/CHANGELOG.md` (below the header):
+## 4. Commit e PR
+1. Adicione no topo de `docs/CHANGELOG.md` (abaixo do cabeçalho):
    ```
    ## [Docs] <título do design> — AAAA-MM-DD
 
    - **Tipo:** design
    - **Resumo:** <2–4 linhas: USs/CAs novas/alteradas, ADRs, planos gerados NNNN–NNNN>
    ```
-2. `git add -A` and commit `docs(design): <título>` (message ends with the Co-Authored-By trailer).
-3. If there is no remote: tell the human the branch is committed locally and must be merged into the default branch before `/implementar`.
-   Otherwise push and `gh pr create --base <default>` with a pt-BR body (summary, USs/CAs, ADRs, plan list) ending with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-4. Final message to the human: PR link (or local branch), the list of plans, and "após o merge, rode `/implementar`".
+2. `git add -A` e commit `docs(design): <título>` (a mensagem termina com o trailer Co-Authored-By).
+3. Se não houver remote: diga ao humano que a branch foi commitada localmente e precisa ser mergeada na branch padrão antes de `/implementar`.
+   Caso contrário, faça push e `gh pr create --base <default>` com corpo em pt-BR (resumo, USs/CAs, ADRs, lista de planos) terminando com `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+4. Mensagem final ao humano: link do PR (ou branch local), a lista de planos e "após o merge, rode `/implementar`".

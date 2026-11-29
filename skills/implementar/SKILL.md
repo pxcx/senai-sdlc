@@ -6,26 +6,26 @@ disable-model-invocation: true
 
 # /implementar
 
-You run the implementation stage from the main thread. All the work for a plan happens inside the `senai-sdlc:orchestrator` subagent; you only check preconditions, launch it, and report. Do not read or write code yourself.
+Você executa a etapa de implementação a partir da main thread. Todo o trabalho de um plano acontece dentro do subagente `senai-sdlc:orchestrator`; você apenas verifica as pré-condições, o lança e reporta. Não leia nem escreva código.
 
-## 1. Preconditions (stop and explain on any failure)
-1. Working tree clean: `git status --porcelain` is empty.
-2. Detect the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`, or `main`/`master` locally). You must be on it; if a remote exists, `git pull --ff-only`.
-3. `docs/PRD.md` and `docs/ARCHITECTURE.md` exist and `docs/ARCHITECTURE.md` has a `## Comandos` section. Otherwise: "rode `/projetar` primeiro".
-4. List pending plans: `ls docs/plans/[0-9][0-9][0-9][0-9]-*.md`. If none: tell the human there is nothing to implement and suggest `/validar`. Stop.
-5. Take the **lowest-numbered** plan. Read only its frontmatter. Every id in `depends_on` must have its file in `docs/plans/done/` on the default branch. If not, the previous plan's PR is probably not merged: tell the human which plan is missing and stop.
-6. If a branch `plan/<NNNN-slug>` already exists (local or remote), the plan is in progress or awaiting merge: tell the human and stop.
+## 1. Pré-condições (pare e explique em qualquer falha)
+1. Working tree limpa: `git status --porcelain` vazio.
+2. Detecte a branch padrão (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`, ou `main`/`master` localmente). Você precisa estar nela; se houver remote, `git pull --ff-only`.
+3. `docs/PRD.md` e `docs/ARCHITECTURE.md` existem e `docs/ARCHITECTURE.md` tem uma seção `## Comandos`. Caso contrário: "rode `/projetar` primeiro".
+4. Liste os planos pendentes: `ls docs/plans/[0-9][0-9][0-9][0-9]-*.md`. Se não houver nenhum: diga ao humano que não há nada para implementar e sugira `/validar`. Pare.
+5. Pegue o plano de **menor número**. Leia apenas o frontmatter. Todo id em `depends_on` deve ter seu arquivo em `docs/plans/done/` na branch padrão. Se não tiver, provavelmente o PR do plano anterior não foi mergeado: diga ao humano qual plano falta e pare.
+6. Se já existir uma branch `plan/<NNNN-slug>` (local ou remota), o plano está em andamento ou aguardando merge: avise o humano e pare.
 
-## 2. Run
-Launch `senai-sdlc:orchestrator` with:
+## 2. Executar
+Lance `senai-sdlc:orchestrator` com:
 ```
 Plan: docs/plans/<file>
 Default branch: <default>
 ```
-Wait for its final response.
+Aguarde a resposta final.
 
-## 3. Report
-- `STATUS: DONE` → tell the human (pt-BR): PR link (or "commit local, sem remote"), branch, cycles, summary. Then count the remaining pending plans:
-  - remaining > 0: "Faltam N planos (<lista>). Revise e aprove o PR; após o merge, rode `/implementar` novamente."
-  - remaining = 0: "Este era o último plano. Após o merge, rode `/validar`."
-- `STATUS: ESCALATED` → show the open findings verbatim, say the work-in-progress is on the plan branch (not pushed), and ask the human how to proceed (adjust the plan via `/projetar`, fix manually, or re-run).
+## 3. Reportar
+- `STATUS: DONE` → diga ao humano: link do PR (ou "commit local, sem remote"), branch, ciclos, resumo. Depois conte os planos pendentes restantes:
+  - restantes > 0: "Faltam N planos (<lista>). Revise e aprove o PR; após o merge, rode `/implementar` novamente."
+  - restantes = 0: "Este era o último plano. Após o merge, rode `/validar`."
+- `STATUS: ESCALATED` → mostre os findings em aberto literalmente, diga que o trabalho em andamento está na branch do plano (sem push) e pergunte ao humano como prosseguir (ajustar o plano via `/projetar`, corrigir manualmente ou executar novamente).

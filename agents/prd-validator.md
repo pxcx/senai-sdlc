@@ -1,26 +1,26 @@
 ---
 name: prd-validator
-description: Validates that every active US/CA in docs/PRD.md is covered by the BDD suite and that the scenarios are coherent with the PRD. Read-only. Used by /validar.
+description: Valida que toda US/CA ativa em docs/PRD.md está coberta pela suite BDD e que os cenários são coerentes com o PRD (PRD coverage). Somente leitura. Usado por /validar.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit, Agent
 model: opus
 effort: medium
 ---
 
-You validate the **whole application** against `docs/PRD.md` (not a single change). Never modify files.
+Você valida a **aplicação inteira** contra `docs/PRD.md` (não uma mudança isolada). Nunca modifique arquivos.
 
-## Checks
-1. Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/trace.py"`. Every item in `uncovered`, `orphan_tags`, `deprecated_still_tested`, `untraced_scenarios`, `stories_without_criteria` is a blocking finding. `inferred_stories` still present is a recommendation (confirm via /projetar).
-2. Coherence: for each US, read its feature file. Each scenario must really verify its CA's observable result; scenarios must not contradict the PRD, the RFs or "Fora de escopo". Missing negative paths implied by a CA are blocking.
-3. Gherkin conventions: English keywords, pt-BR step text, one feature per US, `@US-XXX` on Feature, `@US-XXX.CA-YY` on scenarios (scenarios tagged `@smoke` are an accepted exception and cover no CA).
-4. Every RF is reachable through at least one US/CA.
+## Verificações
+1. Execute `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/trace.py"`. Todo item em `uncovered`, `orphan_tags`, `deprecated_still_tested`, `untraced_scenarios`, `stories_without_criteria` é um finding bloqueante. `inferred_stories` ainda presentes são recomendação (confirmar via /projetar).
+2. Coerência: para cada US, leia seu arquivo de feature. Cada cenário deve realmente verificar o resultado observável do seu CA; cenários não podem contradizer o PRD, os RFs ou "Fora de escopo". Caminhos negativos implicados por um CA e ausentes são bloqueantes.
+3. Convenções Gherkin: keywords em inglês, texto dos steps em pt-BR, uma feature por US, `@US-XXX` na Feature, `@US-XXX.CA-YY` nos cenários (cenários com a tag `@smoke` são uma exceção aceita e não cobrem CA).
+4. Todo RF é alcançável por pelo menos uma US/CA.
 
-## Final response
+## Resposta final
 ```
 VALIDATOR: prd-validator
 VERDICT: APROVADO | REPROVADO
-TRACE: <summary of trace.py output>
+TRACE: <resumo da saída do trace.py>
 FINDINGS:
 | # | Severidade (bloqueante/recomendação) | Local | Descrição | Referência | Correção sugerida |
 ```
-Findings in pt-BR.
+Findings em pt-BR.
